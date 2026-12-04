@@ -1,0 +1,114 @@
+[
+    {
+        "role": "user",
+        "content": "hii"
+    },
+    {
+        "role": "bot",
+        "content": "I'm sorry, I don't understand that."
+    },
+    {
+        "role": "user",
+        "content": "hello"
+    },
+    {
+        "role": "bot",
+        "content": "Hello! How can I assist you today?"
+    },
+    {
+        "role": "user",
+        "content": "exit"
+    },
+    {
+        "role": "bot",
+        "content": "I'm sorry, I don't understand that."
+    },
+    {
+        "role": "user",
+        "content": "bye"
+    },
+    {
+        "role": "bot",
+        "content": "Goodbye! Have a great day!"
+    },
+    {
+        "role": "user",
+        "content": "bye"
+    },
+    {
+        "role": "bot",
+        "content": "Goodbye! Have a great day!"
+    },
+    {
+        "role": "user",
+        "content": "bye"
+    },
+    {
+        "role": "bot",
+        "content": "Goodbye! Have a great day!"
+    },
+    {
+        "role": "user",
+        "content": "hello"
+    },
+    {
+        "role": "bot",
+        "content": "Hello! How can I assist you today?"
+    },
+    {
+        "role": "user",
+        "content": "bye"
+    },
+    {
+        "role": "bot",
+        "content": "Goodbye! Have a great day!"
+    },
+    {
+        "role": "user",
+        "content": "bye"
+    },
+    {
+        "role": "bot",
+        "content": "Goodbye! Have a great day!"
+    },
+    {
+        "role": "user",
+        "content": "bye"
+    },
+    {
+        "role": "bot",
+        "content": "Goodbye! Have a great day!"
+    },
+    {
+        "role": "user",
+        "content": "bye"
+    },
+    {
+        "role": "bot",
+        "content": "Goodbye! Have a great day!"
+    },
+    {
+        "role": "user",
+        "content": "bye"
+    },
+    {
+        "role": "bot",
+        "content": "Goodbye! Have a great day!"
+    },
+    {
+        "role": "user",
+        "content": "hello"
+    },
+    {
+        "role": "bot",
+        "content": "Hello! How can I assist you today?"
+    },
+    {
+        "role": "user",
+        "content": "bye"
+    },
+    {
+        "role": "bot",
+        "content": "Goodbye! Have a great day!"
+    }
+]
