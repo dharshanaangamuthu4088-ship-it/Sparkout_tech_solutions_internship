@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GREETZY AI Chatbot</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        #chatbox {
+            height: 400px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+        }
+
+        .message {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .user {
+            background: #dbeafe;
+            text-align: right;
+        }
+
+        .assistant {
+            background: #e5e7eb;
+            text-align: left;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 12px 18px;
+            border: none;
+            background: #2563eb;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            background: #999;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>GREETZY AI</h2>
+
+        <div id="chatbox"></div>
+
+        <div class="input-area">
+
+            <input
+                type="text"
+                id="message"
+                placeholder="Type your message..."
+            >
+
+            <button id="sendButton" onclick="sendMessage()">
+                Send
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        const chatbox = document.getElementById("chatbox");
+        const messageInput = document.getElementById("message");
+        const sendButton = document.getElementById("sendButton");
+
+        // Create one session ID for this browser session
+        let sessionId = sessionStorage.getItem("greetzy_session");
+
+        if (!sessionId) {
+            sessionId = "session_" + crypto.randomUUID();
+            sessionStorage.setItem("greetzy_session", sessionId);
+        }
+
+
+        function addMessage(role, content) {
+
+            const messageDiv = document.createElement("div");
+
+            messageDiv.className = "message " + role;
+
+            // textContent prevents HTML injection
+            messageDiv.textContent = content;
+
+            chatbox.appendChild(messageDiv);
+
+            chatbox.scrollTop = chatbox.scrollHeight;
+
+            return messageDiv;
+        }
+
+
+        async function sendMessage() {
+
+            const message = messageInput.value.trim();
+
+            if (!message || sendButton.disabled) {
+                return;
+            }
+
+            addMessage("user", message);
+
+            messageInput.value = "";
+
+            sendButton.disabled = true;
+
+            const assistantMessage = addMessage(
+                "assistant",
+                "Thinking..."
+            );
+
+            let fullReply = "";
+
+            try {
+
+                const response = await fetch("/chat/stream", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        session_id: sessionId,
+                        message: message
+                    })
+
+                });
+
+
+                if (!response.ok) {
+
+                    const error = await response.json();
+
+                    throw new Error(
+                        error.detail || "Unable to contact AI service"
+                    );
+
+                }
+
+
+                if (!response.body) {
+                    throw new Error("Streaming is not supported by this response.");
+                }
+
+                assistantMessage.textContent = "";
+
+                const reader = response.body.getReader();
+
+                const decoder = new TextDecoder();
+
+                while (true) {
+
+                    const { value, done } = await reader.read();
+
+                    if (done) {
+                        break;
+                    }
+
+                    const chunk = decoder.decode(
+                        value,
+                        { stream: true }
+                    );
+
+                    fullReply += chunk;
+
+                    assistantMessage.textContent = fullReply;
+
+                    chatbox.scrollTop = chatbox.scrollHeight;
+
+                }
+
+                const remaining = decoder.decode();
+
+                if (remaining) {
+                    fullReply += remaining;
+                    assistantMessage.textContent = fullReply;
+                }
+
+                if (!fullReply) {
+                    assistantMessage.textContent = "No response received.";
+                }
+
+                if (fullReply.includes("[AI_ERROR]")) {
+                    assistantMessage.textContent = fullReply;
+                }
+
+            } catch (error) {
+
+                assistantMessage.textContent =
+                    "Error: " + error.message;
+
+            } finally {
+
+                sendButton.disabled = false;
+
+                messageInput.focus();
+
+            }
+
+        }
+
+
+        messageInput.addEventListener("keydown", function(event) {
+
+            if (event.key === "Enter") {
+                sendMessage();
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
