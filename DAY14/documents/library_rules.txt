@@ -1,0 +1,7 @@
+
+Library Rules
+
+Students can borrow books using their college ID cards.
+Books must be returned before the due date.
+Students should maintain silence inside the library.
+Damaged or lost books must be reported to the librarian.
