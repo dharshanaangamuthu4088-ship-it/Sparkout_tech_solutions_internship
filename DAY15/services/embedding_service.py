@@ -1,12 +1,20 @@
 
-from sentence_transformers import SentenceTransformer
+from sklearn.feature_extraction.text import HashingVectorizer
 
-# Load the embedding model
-model = SentenceTransformer("all-MiniLM-L6-v2")
+# Create a lightweight text vectorizer
+vectorizer = HashingVectorizer(
+    n_features=4096,
+    alternate_sign=False,
+    norm="l2"
+)
 
 
 def generate_embeddings(texts):
+    """
+    Convert text into numerical vectors
+    using lightweight word-based hashing.
+    """
 
-    embeddings = model.encode(texts)
+    embeddings = vectorizer.transform(texts)
 
-    return embeddings
+    return embeddings.toarray()

@@ -20,7 +20,7 @@ def initialize_embeddings(chunks):
     document_embeddings = generate_embeddings(texts)
 
 
-def semantic_search(question, chunks, top_k=3, threshold=0.40):
+def semantic_search(question, chunks, top_k=3, threshold=0.10):
 
     global document_embeddings
 

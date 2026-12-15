@@ -3,7 +3,6 @@ uvicorn
 pydantic
 python-dotenv
 google-genai
-sentence-transformers
 numpy
 pandas
 scikit-learn==1.9.1
